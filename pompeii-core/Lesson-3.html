@@ -1,0 +1,78 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pompeii Newsroom | Core Lesson 3</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#171e2b;color:#fff8e8;font:20px/1.45 system-ui}nav{padding:12px 4vw;display:flex;gap:8px;flex-wrap:wrap;background:#253044}button{font:inherit;padding:.35em .65em;border:0;border-radius:5px;cursor:pointer}button[aria-current=true]{background:#f2bc66;color:#171e2b}main{max-width:1450px;margin:auto;padding:2vh 4vw}h1,h2{line-height:1.1;margin:.35em 0}h1{font-size:clamp(1.65rem,4vw,3.25rem)}figure{margin:0;text-align:center}figure img{display:block;max-width:100%;height:60vh;object-fit:contain;margin:auto}figcaption{font-size:.83em;margin:.4em 0}.compare{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:center}.compare img{height:48vh;width:100%}a{color:inherit}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.card{border:2px solid #b6854a;border-radius:8px;padding:14px}.card p{margin:.4em 0}.credits{font-size:.78em}@media(max-width:660px){.cards{grid-template-columns:1fr}.compare img{height:auto}}@media print{body{background:white;color:black;font-size:12pt}nav,main>section{display:none!important}main{padding:0}#cards{display:block!important}.cards{grid-template-columns:1fr}.card{break-inside:avoid}}
+
+:root{--ink:#242c2a;--paper:#fcf6e9;--red:#8f3d30;--line:#dbc7ab}
+body{background:var(--paper);color:var(--ink)}
+.masthead,nav,footer{padding-inline:max(4vw,calc((100vw - 1250px)/2))}
+.masthead{background:#263b36;color:#fff6e4;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:.65rem}
+.brand{display:flex;align-items:center;gap:.55rem;font-weight:750}.brand-icon{display:inline-grid;place-items:center;border:1px solid #f1ca8b;border-radius:50%;width:1.8rem;height:1.8rem;color:#f1ca8b;font-size:1rem}.subject{font-size:.83rem}
+nav{background:#efe3ce;border-bottom:1px solid var(--line);padding-block:.6rem}
+button{font-size:.91rem;font-weight:650;color:#33463e;background:#fffaf0;padding:.45rem .8rem;border:1px solid #c6b59c}
+button[aria-current=true]{background:var(--red);color:white;border-color:var(--red)}
+button:focus-visible{outline:3px solid #263b36;outline-offset:2px}
+main{max-width:1250px;padding:1.4rem 4vw}
+h1{font-family:Georgia,serif;color:#793126;margin:0 0 .8rem}
+figure{background:#efe3ce;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+figure img{width:100%;height:54vh}#opening img{height:auto;max-height:61vh;background:#263b36}
+figcaption{padding:.25rem .65rem;color:#3f453c}
+.compare{align-items:stretch}.compare img{height:43vh}
+.prompt{font-weight:700;font-size:clamp(1.1rem,2vw,1.55rem);border-left:4px solid var(--red);padding:.45rem .85rem;margin:.85rem 0 0}
+.card{background:#fffaf0;border:1px solid var(--line);border-top:4px solid var(--red)}
+.card strong{color:#793126}
+footer{border-top:1px solid var(--line);padding-block:.7rem;font-size:.9rem}
+.print-brand{display:none}
+@media(max-width:660px){.compare{grid-template-columns:1fr}.compare img{height:auto;max-height:55vh}}
+@media print{body,.card{background:white;color:black}.masthead,footer{display:none}.print-brand{display:block}h1,.card strong{color:black}.card{border:1px solid #777}}
+
+.masthead{background:#0b1b33;color:#fff6e4;border-bottom:3px solid #e4b64e;padding-block:.48rem}
+.studio-emblem{display:inline-block;flex:0 0 2.65rem;width:2.65rem;height:2.65rem;border-radius:50%;background:center / contain no-repeat url("../logo.webp")}.core-back{color:inherit;font-size:.9rem}
+@media(max-width:540px){.masthead .subject{max-width:8rem;text-align:right}.brand{font-size:1rem}}
+.timeline{display:grid;gap:1rem;margin:1rem 0}.timeline article{background:#fffaf0;border:1px solid var(--line);border-left:6px solid var(--red);border-radius:8px;padding:.75rem 1rem}.timeline article p{margin:.2rem 0}.timeline article h2{font-size:1.2em}.timeline b{color:#793126}.outcome{background:#263b36;color:white;border-radius:8px;padding:.65em 1em}.round{display:flex;gap:.5rem;flex-wrap:wrap}.feedback{min-height:3em}.sheet li{margin-block:.75em}</style>
+<header class="masthead"><div class="brand"><span class="studio-emblem" aria-hidden="true"></span> Love the Journey Studios</div><div class="subject">Year 4 · History and geography</div><a href="Teacher-Overview.html" class="core-back">Core lesson list</a></header><nav aria-label="Slides"><button data-id="start">Newsroom brief</button><button data-id="sequence">Eruption sequence</button><button data-id="overnight">Overnight evidence</button><button data-id="cards">Print activity</button><button data-id="teacher">Teacher notes</button><button data-id="bbc">Resource links</button><button onclick="print()">Print sheet</button></nav>
+<main>
+<section id="start"><h1>How did Vesuvius bury Pompeii?</h1><figure><img src="../assets/pompeii/core-52897e3e8a11cf89.webp" alt="The excavated road and buildings at Pompeii"><figcaption>Via dell’Abbondanza, Pompeii, Italy · Archaeological photograph by Ad Meskens, 2019</figcaption></figure><p class="prompt">Your studio expert must explain how an eruption changed this street. Which material arrived first, and what did it do?</p></section>
+<section id="sequence" hidden><h1>Follow the eruption</h1><p>A simplified sequence for Pompeii in AD 79.</p><figure><svg viewBox="0 0 650 250" width="650" style="width:100%;max-width:650px;height:auto" role="img" aria-label="Volcano cross-section. Magma rises from below ground through a vent. Expanding gas can blast ash and rock fragments into the air.">
+<rect width="650" height="250" fill="#f8ecd6"/><path d="M30 178H145L280 72H326L475 178H620V248H30Z" fill="#92664f"/><ellipse cx="303" cy="218" rx="65" ry="21" fill="#de662f"/><path d="M303 216V75" stroke="#de662f" stroke-width="20"/><path d="M303 172V115m-8 10 8-10 8 10" fill="none" stroke="#502319" stroke-width="4"/><path d="M303 66V28m-8 10 8-10 8 10" fill="none" stroke="#502319" stroke-width="4"/>
+<g font-family="system-ui" font-size="17" fill="#242c2a"><text x="329" y="38">Ash, gas and rock fragments</text><text x="316" y="121" fill="white">Vent</text><text x="90" y="225" fill="white">Magma below ground</text></g></svg><figcaption>Simplified cross-section. As magma rises and pressure falls, gas bubbles can expand and help drive an explosive eruption. <a href="https://www.usgs.gov/faqs/how-do-volcanoes-erupt?page=0">USGS teacher reference</a></figcaption></figure>
+<div class="timeline">
+<article><h2>1 · Material rose high into the air</h2><p>Vesuvius erupted explosively, sending ash, gas and rock fragments upward.</p></article>
+<article><h2>2 · Pumice fell and piled up</h2><p>Pieces of light volcanic rock called <b>pumice</b> fell across Pompeii. Material built up on streets and buildings. The weight caused some roofs to collapse.</p></article>
+<article><h2>3 · Hot clouds swept across the ground</h2><p>Later, fast-moving mixtures of hot gas, ash and rock fragments reached the town. They left further deposits and buried more of Pompeii.</p></article>
+</div>
+<p class="outcome">A deposit is material left behind. Compare the material falling from above in stage 2 with the hot mixture moving along the ground in stage 3.</p>
+<h2>Studio fact-check</h2><p>What could explain why some roofs collapsed?</p>
+<div class="round"><button data-feedback="Try again. Think about what landed and built up on the roofs.">Gas rose high above the volcano</button><button data-feedback="Yes. The weight of material piling up on some roofs caused them to collapse.">Volcanic material piled up on the roofs</button><button data-feedback="Try again. The excavations took place long after the eruption.">Archaeologists dug up the street</button></div><p class="feedback" id="feedback" role="status"></p></section>
+<section id="overnight" hidden>
+<h1>What happened overnight?</h1>
+<p>Think back to the baker’s message. What has changed in the streets since we heard from him?</p>
+<div class="timeline">
+<article><h2>Watch the street change</h2><p><a href="https://www.youtube.com/watch?v=dY_3ggKg0Bc" target="_blank" rel="noopener">A Day in Pompeii · ZERO ONE for Melbourne Museum</a></p>
+<p>Start at the film’s <strong>8 pm</strong> card. Pause at <strong>1 am</strong>, then watch through the <strong>6 am</strong> scene. What has piled up? How does the later cloud move?</p>
+<p>The filmmakers reconstructed what the eruption may have looked like. The clock times are part of that reconstruction.</p></article>
+<article><h2>Hear from across the bay</h2><p>Pliny the Younger later wrote that the ground shook so violently overnight at Misenum that he and his mother got up and went outside into the courtyard. After daybreak, as they left town, a dark cloud came towards them and hid the daylight.</p>
+<p>Which details could Pliny report from where he stood? What would your newsroom still need to find out about Pompeii?</p>
+<p class="credits">Classroom paraphrase of Pliny’s second letter to Tacitus. <a href="https://pompeii.iath.virginia.edu/pliny.html" target="_blank" rel="noopener">Read the letters at the University of Virginia</a>.</p></article>
+</div>
+<p class="prompt">Give a two-sentence newsroom update. Start with “In the reconstruction, we saw…” and “At Misenum, Pliny reported…”</p>
+</section>
+<section id="cards" hidden><h1>Volcano expert briefing</h1><p>Number these statements in the order they happened at Pompeii.</p>
+<ol class="sheet"><li>____ Hot mixtures of gas, ash and rock fragments swept across the ground.</li><li>____ Vesuvius sent material high into the air.</li><li>____ Pumice fell across Pompeii and piled up on streets and buildings.</li></ol>
+<p><strong>Studio question.</strong> Why did some roofs collapse?</p><p>_________________________________________________________________</p><p><strong>Now explain to a younger viewer.</strong> Choose a word to explain: <em>pumice</em> or <em>deposit</em>. Take turns giving a two-sentence answer.</p><p><strong>© 2026 Love the Journey Studios</strong> · Teaching materials</p></section>
+<section id="teacher" hidden><h1>Teacher notes · Core Lesson 3</h1><p><strong>45 minutes.</strong> Pupils sequence the main stages of the eruption at Pompeii and use a cause-and-effect sentence to explain one impact on the town.</p>
+<p><strong>Where and why.</strong> The opening photograph shows excavated Via dell’Abbondanza, Pompeii, Italy. Reuse it to connect the physical process to a place pupils already know. It shows surviving street features. The eruption sequence comes from archaeological interpretation and is shown separately.</p>
+<ol><li><strong>5 min · Retrieve.</strong> Ask pupils to locate Pompeii and Vesuvius using the school map, then describe one feature they recognise from the street reveal.</li><li><strong>8 min · Teach.</strong> Trace magma rising through the vent on the diagram, then use the eruption sequence to teach ash, pumice and deposit. Compare falling material with later hot mixtures moving along the ground.</li><li><strong>8 min · Overnight evidence.</strong> Show the overnight excerpt, read the Pliny paraphrase aloud and ask pairs to attribute one detail to each source. The baker is a fictional character. Pliny’s letter describes what he experienced at Misenum across the Bay of Naples. If video playback is unavailable, reread stages 2 and 3 alongside the letter and ask which details come from each source.</li><li><strong>8 min · Sequence.</strong> Pupils order the printed statements, then justify the change from stage 2 to stage 3 to a partner. Print order answers: 3, 1, 2.</li><li><strong>10 min · Studio rehearsal.</strong> In pairs, one pupil asks why roofs collapsed and how the town became buried. The expert answers using the sequence. Swap roles and give feedback on one term that needs explaining for younger viewers.</li><li><strong>6 min · Independent check.</strong> Ask each pupil to write why some roofs collapsed using “because”, then describe one way the later hot mixtures moved differently from falling pumice.</li></ol>
+<p><strong>National Curriculum and inspection link.</strong> KS2 geography includes volcanoes under physical geography. The lesson moves from vocabulary and modelling to guided rehearsal, feedback and an independent explanation of how a physical process affected a settlement. <a href="https://www.gov.uk/government/publications/national-curriculum-in-england-geography-programmes-of-study">Geography programme of study</a> · <a href="https://www.gov.uk/government/publications/school-inspection-toolkit-operating-guide-and-information">Ofsted curriculum and teaching toolkit</a>.</p>
+<p class="credits"><a href="https://pompeiisites.org/pompei-map/approfondimenti/i-calchi/">Archaeological Park of Pompeii eruption sequence</a> (teacher background includes material about victims). Photograph: <a href="https://commons.wikimedia.org/wiki/File:Pompeii_Via_dell%27_Abbondanza_01.jpg">Ad Meskens, Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p></section>
+<section id="bbc" hidden><h1>Classroom resource links</h1><div class="timeline">
+<article><h2>Pompeii’s streets and buildings</h2><p><a href="https://pompeiisites.org/en/visiting-info/map-and-guide-to-the-excavations/">Archaeological Park of Pompeii · Map and guide</a>. During retrieval, find Via dell’Abbondanza on the official map and ask pupils to trace the street past the buildings they can see in the opening photograph.</p></article>
+<article><h2>Core Lesson 3 · Volcanoes</h2><p><a href="https://www.bbc.co.uk/bitesize/topics/z849q6f/articles/zfhf3j6">BBC Bitesize · What are volcanoes?</a> Use the explainer or quiz to check vocabulary before the Pompeii sequence.</p></article>
+<article><h2>After Lesson 2 · Ancient Rome</h2><p><a href="https://www.youtube.com/watch?v=Mhrox61jstY">BBC Bitesize for Teachers · Exploring Everyday Life in Ancient Rome</a>. Compare one feature from Rome with evidence from Pompeii.</p></article>
+<article><h2>History extension · Roman Britain</h2><p><a href="https://www.bbc.co.uk/bitesize/articles/zj7mywx">BBC Bitesize · History Explorer</a> and <a href="https://www.youtube.com/watch?v=nN_x9o8MV1o">BBC Teach · Life in Roman Britain</a>. Ask pupils to turn a discovery into an interview question.</p></article>
+</div></section></main><footer><small>© 2026 Love the Journey Studios · Teaching materials. Image credits and licences apply as listed.</small></footer>
+<script>
+const buttons=[...document.querySelectorAll('[data-id]')];
+function openSlide(id){buttons.forEach(b=>b.setAttribute('aria-current',String(b.dataset.id===id)));document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==id)}
+buttons.forEach(b=>b.addEventListener('click',()=>openSlide(b.dataset.id)));openSlide('start');document.querySelectorAll('[data-feedback]').forEach(button=>button.addEventListener('click',()=>document.querySelector('#feedback').textContent=button.dataset.feedback));
+</script></html>
