@@ -1,0 +1,75 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pompeii Newsroom | Core Lesson 5</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#171e2b;color:#fff8e8;font:20px/1.45 system-ui}nav{padding:12px 4vw;display:flex;gap:8px;flex-wrap:wrap;background:#253044}button{font:inherit;padding:.35em .65em;border:0;border-radius:5px;cursor:pointer}button[aria-current=true]{background:#f2bc66;color:#171e2b}main{max-width:1450px;margin:auto;padding:2vh 4vw}h1,h2{line-height:1.1;margin:.35em 0}h1{font-size:clamp(1.65rem,4vw,3.25rem)}figure{margin:0;text-align:center}figure img{display:block;max-width:100%;height:60vh;object-fit:contain;margin:auto}figcaption{font-size:.83em;margin:.4em 0}.compare{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:center}.compare img{height:48vh;width:100%}a{color:inherit}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.card{border:2px solid #b6854a;border-radius:8px;padding:14px}.card p{margin:.4em 0}.credits{font-size:.78em}@media(max-width:660px){.cards{grid-template-columns:1fr}.compare img{height:auto}}@media print{body{background:white;color:black;font-size:12pt}nav,main>section{display:none!important}main{padding:0}#cards{display:block!important}.cards{grid-template-columns:1fr}.card{break-inside:avoid}}
+
+:root{--ink:#242c2a;--paper:#fcf6e9;--red:#8f3d30;--line:#dbc7ab}
+body{background:var(--paper);color:var(--ink)}
+.masthead,nav,footer{padding-inline:max(4vw,calc((100vw - 1250px)/2))}
+.masthead{background:#263b36;color:#fff6e4;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:.65rem}
+.brand{display:flex;align-items:center;gap:.55rem;font-weight:750}.brand-icon{display:inline-grid;place-items:center;border:1px solid #f1ca8b;border-radius:50%;width:1.8rem;height:1.8rem;color:#f1ca8b;font-size:1rem}.subject{font-size:.83rem}
+nav{background:#efe3ce;border-bottom:1px solid var(--line);padding-block:.6rem}
+button{font-size:.91rem;font-weight:650;color:#33463e;background:#fffaf0;padding:.45rem .8rem;border:1px solid #c6b59c}
+button[aria-current=true]{background:var(--red);color:white;border-color:var(--red)}
+button:focus-visible{outline:3px solid #263b36;outline-offset:2px}
+main{max-width:1250px;padding:1.4rem 4vw}
+h1{font-family:Georgia,serif;color:#793126;margin:0 0 .8rem}
+figure{background:#efe3ce;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+figure img{width:100%;height:54vh}#opening img{height:auto;max-height:61vh;background:#263b36}
+figcaption{padding:.25rem .65rem;color:#3f453c}
+.compare{align-items:stretch}.compare img{height:43vh}
+.prompt{font-weight:700;font-size:clamp(1.1rem,2vw,1.55rem);border-left:4px solid var(--red);padding:.45rem .85rem;margin:.85rem 0 0}
+.card{background:#fffaf0;border:1px solid var(--line);border-top:4px solid var(--red)}
+.card strong{color:#793126}
+footer{border-top:1px solid var(--line);padding-block:.7rem;font-size:.9rem}
+.print-brand{display:none}
+@media(max-width:660px){.compare{grid-template-columns:1fr}.compare img{height:auto;max-height:55vh}}
+@media print{body,.card{background:white;color:black}.masthead,footer{display:none}.print-brand{display:block}h1,.card strong{color:black}.card{border:1px solid #777}}
+
+.masthead{background:#0b1b33;color:#fff6e4;border-bottom:3px solid #e4b64e;padding-block:.48rem}
+.studio-emblem{display:inline-block;flex:0 0 2.65rem;width:2.65rem;height:2.65rem;border-radius:50%;background:center / contain no-repeat url("../logo.webp")}.core-back{color:inherit;font-size:.9rem}
+@media(max-width:540px){.masthead .subject{max-width:8rem;text-align:right}.brand{font-size:1rem}}
+.timeline{display:grid;gap:1rem;margin:1rem 0}.timeline article{background:#fffaf0;border:1px solid var(--line);border-left:6px solid var(--red);border-radius:8px;padding:.75rem 1rem}.timeline article p{margin:.2rem 0}.timeline article h2{font-size:1.2em}.timeline b{color:#793126}.outcome{background:#263b36;color:white;border-radius:8px;padding:.65em 1em}.round{display:flex;gap:.5rem;flex-wrap:wrap}.feedback{min-height:3em}.sheet li{margin-block:.75em}</style>
+<header class="masthead"><div class="brand"><span class="studio-emblem" aria-hidden="true"></span> Love the Journey Studios</div><div class="subject">Year 4 · History and geography</div><a href="Teacher-Overview.html" class="core-back">Core lesson list</a></header><nav aria-label="Slides"><button data-id="start">Newsroom brief</button><button data-id="sources">Source desk</button><button data-id="model">Model broadcast</button><button data-id="cards">Script sheet</button><button data-id="teacher">Teacher notes</button><button onclick="print()">Print script sheet</button></nav>
+<main>
+<section id="start"><h1>Ready to broadcast?</h1><p class="prompt">Your newsroom has 60–90 seconds to explain what happened at Pompeii and what the evidence tells us today.</p>
+<div class="timeline"><article><h2>Anchor</h2><p>Introduce Pompeii and the eruption of Vesuvius in AD 79. Tell viewers what the report will explain.</p></article>
+<article><h2>Eruption reporter</h2><p>Explain what fell first and how it affected buildings. Then name one thing Pliny reported from across the bay.</p></article>
+<article><h2>Archaeology correspondent</h2><p>Describe one discovery at the bakery, explain what it suggests, and close with a question the evidence leaves open.</p></article></div>
+<p>Work in pairs or threes. In a pair, the anchor can also read the closing report.</p></section>
+<section id="sources" hidden><h1>Check the newsroom evidence</h1><div class="timeline">
+<article><h2>The eruption sequence</h2><p>Pumice fell and built up on streets and roofs. The weight caused some roofs to collapse. Later, hot mixtures of gas, ash and rock swept along the ground.</p><p><a href="https://pompeiisites.org/en/pompeii-map/analysis/the-casts/">Archaeological Park of Pompeii · Teacher reference</a> (includes material about victims).</p></article>
+<article><h2>Pliny’s letter</h2><p>Pliny the Younger described violent shaking overnight at Misenum. He was across the Bay of Naples from Pompeii.</p><p><a href="https://pompeii.iath.virginia.edu/pliny.html">University of Virginia · Pliny’s letters</a></p></article>
+<article><h2>The excavated bakery</h2><p>The official guide describes stone mills and a large oven at the Bakery of Popidio Prisco. The mills ground wheat into flour.</p><p><a href="https://pompeiisites.org/wp-content/uploads/A-Guide-to-the-Pompeii-Excavations-2.pdf#page=98">Excavation guide · Bakery photograph, page 98</a></p></article></div>
+<p class="prompt">Before you read a line aloud, point to the source that supports it.</p></section>
+<section id="model" hidden><h1>Listen like an editor</h1>
+<p><strong>First listen.</strong> What makes the handover between speakers clear?</p>
+<audio controls preload="none" aria-label="Play the model Pompeii Newsroom broadcast" style="width:100%;max-width:38rem" src="../assets/pompeii/core-9c5679987f8eb607.mp3"></audio>
+<p><strong>Listen again.</strong> Notice the slower pace as the reporter explains why roofs collapsed, and the pause before the correspondent’s final question. Try both in your own report.</p>
+<details><summary>Read the transcript</summary>
+<p><strong>Anchor.</strong> Good evening. This is Pompeii Newsroom. Today, we return to a Roman town buried after Mount Vesuvius erupted in A D seventy-nine. How did the eruption change the town? Over to our eruption reporter.</p>
+<p><strong>Eruption reporter.</strong> First, pieces of light volcanic rock, called pumice, rained down on Pompeii. Some roofs collapsed because so much material piled up. Later, hot clouds of gas, ash and rock swept along the ground. Across the bay, at Misenum, Pliny the Younger described violent shaking during the night.</p>
+<p><strong>Archaeology correspondent.</strong> At an excavated bakery, the official guide describes stone mills and a large oven. Those finds help explain how people made flour and baked bread. But one question remains. What happened to the people who worked there?</p>
+<p><strong>Anchor.</strong> That’s all from Pompeii Newsroom. Thank you for listening.</p>
+</details>
+<h2>Studio fact-check</h2><p>Which line puts Pliny in the right place?</p>
+<div class="round"><button data-feedback="Pliny was across the bay at Misenum when he felt the shaking.">Pliny watched from inside the bakery.</button><button data-feedback="Yes. His letter describes what he experienced from Misenum.">Pliny felt shaking at Misenum.</button></div><p class="feedback" id="feedback" role="status"></p></section>
+<section id="cards" hidden><h1>Pompeii Newsroom · Broadcast script</h1>
+<p>Team ____________________________________</p>
+<ol class="sheet"><li><strong>Anchor · Where, when and what?</strong><br>_________________________________________________________________<br>_________________________________________________________________</li>
+<li><strong>Eruption reporter · What happened, and what did Pliny report from Misenum?</strong><br>_________________________________________________________________<br>_________________________________________________________________<br>_________________________________________________________________</li>
+<li><strong>Archaeology correspondent · What was found, what does it suggest, and what remains uncertain?</strong><br>_________________________________________________________________<br>_________________________________________________________________<br>_________________________________________________________________</li></ol>
+<p><strong>Editor’s check.</strong> Underline two claims your sources support. Circle the words that identify a source. Time the script, then revise one line that is hard to follow.</p></section>
+<section id="teacher" hidden><h1>Teacher notes · Core Lesson 5</h1>
+<p><strong>45 minutes.</strong> Pupils plan, write and rehearse an evidence-based news report. The source summaries are built into the slides so the lesson can run offline.</p>
+<ol><li><strong>5 min · Retrieve.</strong> Put the eruption events in order orally. Ask where Pliny was and what the bakery evidence shows.</li>
+<li><strong>8 min · Model.</strong> Play the audio model twice. On the second listen, pause after the anchor’s handover and before the final question. Open the transcript if pupils need it. Ask pupils to spot a cause-and-effect sentence, a named source and one open question.</li>
+<li><strong>15 min · Write.</strong> Assign roles in pairs or threes and use the script sheet. Each pupil owns one line and must be able to explain the source or reasoning behind it. The opening baker is fictional. Pupils can refer to the story as a dramatisation if they identify it clearly.</li>
+<li><strong>12 min · Rehearse and revise.</strong> Groups read aloud and time the report. A listener flags any unclear claim and asks for its source. Repeat the revised line. Pupils who prefer a smaller audience can rehearse directly with an adult or partner.</li>
+<li><strong>5 min · Exit check.</strong> Hear one claim and its source from each group where practical. Keep the scripts for the final broadcast.</li></ol></section>
+</main><footer><small>© 2026 Love the Journey Studios · Teaching materials. Image credits and licences apply as listed.</small></footer>
+<script>
+const buttons=[...document.querySelectorAll('[data-id]')];
+function openSlide(id){if(id!=='model')document.querySelector('#model audio').pause();buttons.forEach(b=>b.setAttribute('aria-current',String(b.dataset.id===id)));document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==id)}
+buttons.forEach(b=>b.addEventListener('click',()=>openSlide(b.dataset.id)));openSlide('start');document.querySelectorAll('[data-feedback]').forEach(button=>button.addEventListener('click',()=>document.querySelector('#feedback').textContent=button.dataset.feedback));
+</script></html>

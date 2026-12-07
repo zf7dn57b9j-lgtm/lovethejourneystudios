@@ -1,0 +1,83 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pompeii Newsroom | Street evidence</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#171e2b;color:#fff8e8;font:20px/1.45 system-ui}nav{padding:12px 4vw;display:flex;gap:8px;flex-wrap:wrap;background:#253044}button{font:inherit;padding:.35em .65em;border:0;border-radius:5px;cursor:pointer}button[aria-current=true]{background:#f2bc66;color:#171e2b}main{max-width:1450px;margin:auto;padding:2vh 4vw}h1,h2{line-height:1.1;margin:.35em 0}h1{font-size:clamp(1.65rem,4vw,3.25rem)}figure{margin:0;text-align:center}figure img{display:block;max-width:100%;height:60vh;object-fit:contain;margin:auto}figcaption{font-size:.83em;margin:.4em 0}.compare{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:center}.compare img{height:48vh;width:100%}a{color:inherit}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.card{border:2px solid #b6854a;border-radius:8px;padding:14px}.card p{margin:.4em 0}.credits{font-size:.78em}@media(max-width:660px){.cards{grid-template-columns:1fr}.compare img{height:auto}}@media print{body{background:white;color:black;font-size:12pt}nav,main>section{display:none!important}main{padding:0}#cards{display:block!important}.cards{grid-template-columns:1fr}.card{break-inside:avoid}}
+
+:root{--ink:#242c2a;--paper:#fcf6e9;--red:#8f3d30;--line:#dbc7ab}
+body{background:var(--paper);color:var(--ink)}
+.masthead,nav,footer{padding-inline:max(4vw,calc((100vw - 1250px)/2))}
+.masthead{background:#263b36;color:#fff6e4;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:.65rem}
+.brand{display:flex;align-items:center;gap:.55rem;font-weight:750}.brand-icon{display:inline-grid;place-items:center;border:1px solid #f1ca8b;border-radius:50%;width:1.8rem;height:1.8rem;color:#f1ca8b;font-size:1rem}.subject{font-size:.83rem}
+nav{background:#efe3ce;border-bottom:1px solid var(--line);padding-block:.6rem}
+button{font-size:.91rem;font-weight:650;color:#33463e;background:#fffaf0;padding:.45rem .8rem;border:1px solid #c6b59c}
+button[aria-current=true]{background:var(--red);color:white;border-color:var(--red)}
+button:focus-visible{outline:3px solid #263b36;outline-offset:2px}
+main{max-width:1250px;padding:1.4rem 4vw}
+h1{font-family:Georgia,serif;color:#793126;margin:0 0 .8rem}
+figure{background:#efe3ce;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+figure img{width:100%;height:54vh}#opening img{height:auto;max-height:61vh;background:#263b36}
+figcaption{padding:.25rem .65rem;color:#3f453c}
+.compare{align-items:stretch}.compare img{height:43vh}
+.prompt{font-weight:700;font-size:clamp(1.1rem,2vw,1.55rem);border-left:4px solid var(--red);padding:.45rem .85rem;margin:.85rem 0 0}
+.card{background:#fffaf0;border:1px solid var(--line);border-top:4px solid var(--red)}
+.card strong{color:#793126}
+footer{border-top:1px solid var(--line);padding-block:.7rem;font-size:.9rem}
+.print-brand{display:none}
+@media(max-width:660px){.compare{grid-template-columns:1fr}.compare img{height:auto;max-height:55vh}}
+@media print{body,.card{background:white;color:black}.masthead,footer{display:none}.print-brand{display:block}h1,.card strong{color:black}.card{border:1px solid #777}}
+
+.masthead{background:#0b1b33;color:#fff6e4;border-bottom:3px solid #e4b64e;padding-block:.48rem}
+.studio-emblem{display:inline-block;flex:0 0 2.65rem;width:2.65rem;height:2.65rem;border-radius:50%;background:center / contain no-repeat url("../logo.webp")}.core-back{color:inherit;font-size:.9rem}
+@media(max-width:540px){.masthead .subject{max-width:8rem;text-align:right}.brand{font-size:1rem}}
+</style>
+<header class="masthead"><div class="brand"><span class="studio-emblem" aria-hidden="true"></span> Love the Journey Studios</div><div class="subject">Year 4 · History and geography</div><a href="Teacher-Overview.html" class="core-back">Core lesson list</a></header><nav aria-label="Slides"><button data-id="launch">Journey launch</button><button data-id="mission">Your assignment</button><button data-id="opening">Street reveal</button><button data-id="photo">Photograph</button><button data-id="comparison">Compare</button><button data-id="cards">Evidence cards</button><button data-id="teacher">Teacher notes</button><button onclick="print()">Print cards</button></nav>
+<main>
+<section id="launch"><h1>Newsroom, we have a story</h1>
+<figure><img data-copy="opening" alt="Artist’s reconstruction of a bustling Roman street"><figcaption>Artist’s reconstruction · Via dell’Abbondanza, Pompeii, Italy</figcaption></figure>
+<p class="prompt">Look closely. What would you ask someone on this street if you had a reporter’s microphone?</p></section>
+<section id="mission" hidden><h1>Your Pompeii assignment</h1>
+<p class="prompt">Create a short news special for another class. Take them to Roman Pompeii, then return to the studio to explain what happened and how we know.</p>
+<div class="cards">
+<article class="card"><strong>Investigate the town</strong><p>Explore real photographs and look for clues about how people lived and worked.</p></article>
+<article class="card"><strong>Explain the volcano</strong><p>Follow the eruption and choose a visual that helps your viewers understand what happened.</p></article>
+<article class="card"><strong>Go on air</strong><p>Report from a dramatised Pompeii street, interview a witness and put questions to your studio experts. Rehearse, take feedback and record your report.</p></article>
+</div><p><strong>Your newsroom:</strong> anchor, field reporter, witness, volcano expert and archaeology expert. Every person brings part of the story.</p>
+<p><strong>First editorial decision:</strong> What question would your viewers most want answered? Agree one as a team and tell us why.</p>
+</section>
+<section id="opening"><h1>Pompeii Newsroom</h1><figure><img src="../assets/pompeii/core-e1865dc1af6fc570.webp" alt="Illustrated Roman street with crossing stones, paved road and people beside buildings"><figcaption>Artist’s reconstruction · Via dell’Abbondanza, Pompeii, Italy, before the eruption</figcaption></figure><p class="prompt">You’re reporting from Pompeii. What would you check before going on air?</p></section>
+<section id="photo" hidden><h1>What survives today?</h1><figure><img src="../assets/pompeii/core-52897e3e8a11cf89.webp" alt="Excavated street showing raised stones, paving and a wide opening on the right"><figcaption>Archaeological photograph · Via dell’Abbondanza, Pompeii, Italy · Ad Meskens, 2019</figcaption></figure><p>Point to a feature you can see in both views.</p></section>
+<section id="comparison" hidden><h1>Can we report that?</h1><div class="compare"><figure><img data-copy="opening" alt="Artist’s reconstruction of the street"><figcaption>Artist’s reconstruction · wider view</figcaption></figure><figure><img data-copy="photo" alt="Photograph of the excavated street"><figcaption>Archaeological photograph · Ad Meskens, 2019</figcaption></figure></div><p>Find the paving, crossing stones and wide opening. Which details would you need more evidence for?</p></section>
+<section id="cards" hidden><h1>Newsroom evidence cards</h1><p><strong>Source:</strong> Photograph of Via dell’Abbondanza, Pompeii, Italy. Look at the photograph before deciding. Give each teammate a card and have everyone explain their decision.</p><div class="cards">
+<article class="card"><strong>Card A · Crossing stones</strong><p>“There are raised stones across the street.”</p><p>Which part of the photograph helps you decide?</p></article>
+<article class="card"><strong>Card B · Getting across</strong><p>“The raised stones may have helped people cross.”</p><p>What makes that suggestion plausible?</p></article>
+<article class="card"><strong>Card C · The doorway</strong><p>“A bread seller worked in this doorway.”</p><p>What evidence would a reporter need to check this?</p></article></div>
+<p><strong>Sort each claim.</strong> We can see it / It’s a reasonable suggestion / We need more evidence.</p><p><strong>Our broadcast line:</strong> ____________________________________________________</p><p><strong>Our evidence:</strong> ________________________________________________________</p><p class="print-brand"><small>© 2026 Love the Journey Studios · Teaching materials. Image credits and licences apply as listed.</small></p>
+<p class="credits">Reference photograph by Ad Meskens, 2019 · <a href="https://commons.wikimedia.org/wiki/File:Pompeii_Via_dell%27_Abbondanza_01.jpg">Wikimedia Commons source</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. The artist’s reconstruction widens and adapts the view and is supplied under the same licence.</p></section>
+<section id="teacher" hidden><h1>Teacher notes</h1><h2>Core Lesson 1 · A Roman street under investigation</h2><p><strong>45 minutes.</strong> Pupils locate Pompeii and distinguish an observation from an inference.</p>
+<ol><li><strong>12 min · Launch.</strong> Use the Journey launch and Your assignment slides. Agree one question for the newsroom question board.</li>
+<li><strong>8 min · Locate.</strong> Use the map and timeline below. Pupils locate Italy and Britain, then identify Pompeii and Vesuvius in the Bay of Naples. Keep AD 43 and AD 79 visible.</li>
+<li><strong>10 min · Compare.</strong> Use Street reveal, Photograph and Compare. Ask pupils to point to paving, crossing stones or a wide opening. Model “I can see…” and “This might mean…”.</li>
+<li><strong>10 min · Investigate.</strong> Teams sort the evidence cards, justify one choice and agree one broadcast line.</li>
+<li><strong>5 min · Individual check.</strong> Each pupil writes one observation and one supported inference, or annotates the picture and explains it aloud. Ask one or two pupils to share how they know.</li></ol>
+<p><strong>Prepare.</strong> Open this deck, have an atlas or a pre-opened map of the bay, and print the evidence cards or show them on screen. Pupils need paper or books for the individual check.</p><h2>Map and timeline</h2><p>On an atlas map of Europe, locate Britain and Italy. In Italy, find the Bay of Naples. On the bay map, point to Pompeii, Mount Vesuvius and Misenum across the water.</p>
+<p><a href="https://pubs.usgs.gov/gip/19/downloads/Chapter_1/Activities/Eruption.pdf#page=11">Bay of Naples map · USGS</a> · <a href="https://pompeiisites.org/en/visiting-info/map-and-guide-to-the-excavations/">Pompeii street map · Archaeological Park</a></p>
+<ol><li><strong>AD 43.</strong> Roman forces under Emperor Claudius invaded Britain.</li><li><strong>AD 79.</strong> Mount Vesuvius erupted near Pompeii in Italy, 36 years later.</li></ol>
+<p>Rome ruled lands beyond Italy. These events happened in different places during the Roman Empire. <a href="https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study">History curriculum reference</a>.</p>
+<h2>Journey launch · 12 minutes</h2>
+<p>Use this once at the start of the term. Put pupils in pairs and then groups of up to five. Keep the first slide visible as pupils settle. You need the deck and a board for collecting questions.</p>
+<ol>
+<li><strong>2 min · Open on the street.</strong> Say: “Newsroom, we have a story. A Roman town near a volcano. Take twenty seconds to look. What would you want to ask someone on this street?” Take two questions.</li>
+<li><strong>3 min · Reveal the assignment.</strong> Select <em>Your assignment</em>. Say: “This term you’ll make a news special for another class. You’ll send a reporter into a dramatised Roman street, then bring in experts who can show the evidence and explain what happened.” Read the three stages aloud. Explain that pupils will practise the different jobs before deciding who plays each part.</li>
+<li><strong>4 min · First editorial meeting.</strong> In pairs, each pupil offers one question. Combine pairs or use tables of five to agree which question their viewers would most want answered and why. Ask each group to share its chosen question.</li>
+<li><strong>3 min · Start the newsroom question board.</strong> Record a few questions about Roman life, the eruption and the evidence. Circle one the class will return to. Say: “A good newsroom needs proof. Next, we’ll compare this reconstruction with a photograph of the street today.”</li>
+</ol>
+<p>For a 10-minute slot, hear two teams. For 15 minutes, let each team share its question. If launching within Core Lesson 1, use this in place of that lesson’s initial briefing. Then open <em>Street reveal</em> or go straight to <em>Photograph</em> if pupils have just seen the reconstruction.</p>
+<h2>Street evidence activity</h2><p><strong>Where and why.</strong> The photograph shows Via dell’Abbondanza in the archaeological site of Pompeii, Italy. Locate Pompeii in relation to Vesuvius on your map before showing the street. We chose this viewpoint because the paving, raised crossing stones and wide opening can be recognised in both views. That lets pupils test a claim against a real source.</p>
+<p><strong>Run the reveal in 10–15 minutes.</strong> Show slide 1 and collect two details children notice. Reveal slide 2, then use slide 3 to compare the views. Model pointing to a feature in the photograph before making a claim. Hand out the three cards or display them on slide 4. Have each group agree on one broadcast line and explain why it chose it.</p>
+<p><strong>Listen for.</strong> A is an observation. B is a reasonable inference from the stones’ position. C needs more evidence. The illustration’s people, clothing colours and painted decoration are reconstruction choices. The two viewpoints differ in framing.</p>
+<p><strong>Quick individual check.</strong> Ask each pupil to identify a different detail and say whether they can see it directly or are making an inference.</p><p class="credits">Reference photograph by Ad Meskens, 2019 · <a href="https://commons.wikimedia.org/wiki/File:Pompeii_Via_dell%27_Abbondanza_01.jpg">Wikimedia Commons source</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. The artist’s reconstruction widens and adapts the view and is supplied under the same licence.</p></section></main><footer><small>© 2026 Love the Journey Studios · Teaching materials. Image credits and licences apply as listed.</small></footer>
+<script>
+const buttons=[...document.querySelectorAll('[data-id]')];
+function openSlide(id){buttons.forEach(b=>b.setAttribute('aria-current',String(b.dataset.id===id)));document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==id)}
+buttons.forEach(b=>b.addEventListener('click',()=>openSlide(b.dataset.id)));document.querySelectorAll('[data-copy]').forEach(img=>img.src=document.querySelector('#'+img.dataset.copy+' img').src);openSlide('launch');
+</script></html>

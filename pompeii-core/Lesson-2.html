@@ -1,0 +1,64 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pompeii Newsroom | Core Lesson 2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#171e2b;color:#fff8e8;font:20px/1.45 system-ui}nav{padding:12px 4vw;display:flex;gap:8px;flex-wrap:wrap;background:#253044}button{font:inherit;padding:.35em .65em;border:0;border-radius:5px;cursor:pointer}button[aria-current=true]{background:#f2bc66;color:#171e2b}main{max-width:1450px;margin:auto;padding:2vh 4vw}h1,h2{line-height:1.1;margin:.35em 0}h1{font-size:clamp(1.65rem,4vw,3.25rem)}figure{margin:0;text-align:center}figure img{display:block;max-width:100%;height:60vh;object-fit:contain;margin:auto}figcaption{font-size:.83em;margin:.4em 0}.compare{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:center}.compare img{height:48vh;width:100%}a{color:inherit}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.card{border:2px solid #b6854a;border-radius:8px;padding:14px}.card p{margin:.4em 0}.credits{font-size:.78em}@media(max-width:660px){.cards{grid-template-columns:1fr}.compare img{height:auto}}@media print{body{background:white;color:black;font-size:12pt}nav,main>section{display:none!important}main{padding:0}#cards{display:block!important}.cards{grid-template-columns:1fr}.card{break-inside:avoid}}
+
+:root{--ink:#242c2a;--paper:#fcf6e9;--red:#8f3d30;--line:#dbc7ab}
+body{background:var(--paper);color:var(--ink)}
+.masthead,nav,footer{padding-inline:max(4vw,calc((100vw - 1250px)/2))}
+.masthead{background:#263b36;color:#fff6e4;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:.65rem}
+.brand{display:flex;align-items:center;gap:.55rem;font-weight:750}.brand-icon{display:inline-grid;place-items:center;border:1px solid #f1ca8b;border-radius:50%;width:1.8rem;height:1.8rem;color:#f1ca8b;font-size:1rem}.subject{font-size:.83rem}
+nav{background:#efe3ce;border-bottom:1px solid var(--line);padding-block:.6rem}
+button{font-size:.91rem;font-weight:650;color:#33463e;background:#fffaf0;padding:.45rem .8rem;border:1px solid #c6b59c}
+button[aria-current=true]{background:var(--red);color:white;border-color:var(--red)}
+button:focus-visible{outline:3px solid #263b36;outline-offset:2px}
+main{max-width:1250px;padding:1.4rem 4vw}
+h1{font-family:Georgia,serif;color:#793126;margin:0 0 .8rem}
+figure{background:#efe3ce;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+figure img{width:100%;height:54vh}#opening img{height:auto;max-height:61vh;background:#263b36}
+figcaption{padding:.25rem .65rem;color:#3f453c}
+.compare{align-items:stretch}.compare img{height:43vh}
+.prompt{font-weight:700;font-size:clamp(1.1rem,2vw,1.55rem);border-left:4px solid var(--red);padding:.45rem .85rem;margin:.85rem 0 0}
+.card{background:#fffaf0;border:1px solid var(--line);border-top:4px solid var(--red)}
+.card strong{color:#793126}
+footer{border-top:1px solid var(--line);padding-block:.7rem;font-size:.9rem}
+.print-brand{display:none}
+@media(max-width:660px){.compare{grid-template-columns:1fr}.compare img{height:auto;max-height:55vh}}
+@media print{body,.card{background:white;color:black}.masthead,footer{display:none}.print-brand{display:block}h1,.card strong{color:black}.card{border:1px solid #777}}
+
+.masthead{background:#0b1b33;color:#fff6e4;border-bottom:3px solid #e4b64e;padding-block:.48rem}
+.studio-emblem{display:inline-block;flex:0 0 2.65rem;width:2.65rem;height:2.65rem;border-radius:50%;background:center / contain no-repeat url("../logo.webp")}.core-back{color:inherit;font-size:.9rem}
+@media(max-width:540px){.masthead .subject{max-width:8rem;text-align:right}.brand{font-size:1rem}}
+@media print{#cards figure{display:none}} #opening img{height:52vh}</style>
+<header class="masthead"><div class="brand"><span class="studio-emblem" aria-hidden="true"></span> Love the Journey Studios</div><div class="subject">Year 4 · History and geography</div><a href="Teacher-Overview.html" class="core-back">Core lesson list</a></header><nav aria-label="Slides"><button data-id="opening">Newsroom brief</button><button data-id="photo">Bakery</button><button data-id="comparison">Food counter</button><button data-id="cards">Team desk</button><button data-id="teacher">Teacher notes</button><button onclick="print()">Print cards</button></nav>
+<main>
+<section id="opening"><h1>How did people get food in Pompeii?</h1><figure><img src="../assets/pompeii/core-e1865dc1af6fc570.webp" alt="Artist’s reconstruction of a Roman street"><figcaption>Artist’s reconstruction · Via dell’Abbondanza, Pompeii, Italy</figcaption></figure><p class="prompt">Your studio expert needs one claim about food that your team can back up with real evidence.</p></section>
+<section id="photo" hidden><h1>Inside a Pompeii bakery</h1><figure><img src="../assets/pompeii/core-34e0940735c53c17.webp" alt="Stone mills and a masonry oven in the excavated bakery"><figcaption>Excavated bakery at Pompeii, Italy · Isaac Harjo, ProWalk Tours</figcaption></figure><p class="prompt">Find the millstones and the oven. Which part of making bread does each help explain?</p></section><section id="comparison" hidden><h1>At the food counter</h1><figure><img src="../assets/pompeii/core-dc0767fa65595309.webp" alt="A masonry counter with round openings for jars"><figcaption>Food shop of Vetutius Placidus · Via dell’Abbondanza, Pompeii, Italy · Carole Raddato</figcaption></figure><p class="prompt">Find the round openings in the counter. What can they tell us about how the shop worked?</p></section>
+<section id="cards" hidden><h1>The newsroom evidence desk</h1><p>Give each team member a clue. Look at the source together, then take turns explaining what your clue adds. Decide which source to show viewers and agree what your expert can say.</p>
+<div class="cards">
+<article class="card"><strong>A · Millstone</strong><p>Which feature could help explain how grain became flour?</p></article>
+<article class="card"><strong>B · Oven</strong><p>What does the oven add to the bakery story?</p></article>
+<article class="card"><strong>C · Counter</strong><p>Which feature could help explain how a food shop worked?</p></article>
+<article class="card"><strong>D · Evidence checker</strong><p>Can these sources tell us the price of a meal? What evidence would help?</p></article>
+<article class="card"><strong>E · Producer</strong><p>Which detail would you show a younger class first? Ask everyone for a reason before the team decides.</p></article>
+</div><p><strong>Studio line</strong> __________ suggests __________ because __________.</p><p><strong>Question we still have</strong> __________________________________________</p><p class="print-brand">© 2026 Love the Journey Studios · Teaching materials</p></section>
+<section id="teacher" hidden><h1>Teacher notes</h1>
+<p><strong>Core Lesson 2 · 45 minutes.</strong> Pupils use building evidence to make and qualify a claim about food production or sale. Bring the class back to the observation and inference distinction from Lesson 1.</p>
+<p><strong>Why these sources?</strong> The excavated bakery lets pupils connect two different surviving tools to stages of bread production. The food counter opens onto Via dell’Abbondanza, the same street introduced in Lesson 1. Its jar openings give pupils a visible feature to connect to the sale of food and drink. Keep the two businesses distinct.</p>
+<ol><li><strong>5 minutes · Retrieve.</strong> Revisit the street artwork. Ask what a reconstruction can suggest and what an excavated photograph can show.</li>
+<li><strong>12 minutes · Teach and model.</strong> A millstone grinds grain into flour. An oven bakes dough into bread. A thermopolium was a place selling ready-to-eat food and drink. Model pointing to the jar openings before explaining what they suggest about the shop.</li>
+<li><strong>15 minutes · Team evidence desk.</strong> Give each team the five clues. Ask each pupil for one contribution before the producer invites a decision.</li>
+<li><strong>8 minutes · Studio rehearsal.</strong> Teams read their line and explain which feature supports it. A partner asks one question. Teams revise one word or detail for their audience.</li>
+<li><strong>5 minutes · Individual check.</strong> Each pupil picks the source their team left out and records one claim about food and the feature that supports it. Pupils can write a sentence, label a sketch or explain it aloud. Ask what the source leaves uncertain.</li></ol>
+<p><strong>Model answers.</strong> “There is an oven opening” is an observation. “Bread could be baked here” is supported by the oven and milling equipment together. The counter has openings for jars, supporting an explanation of how a food business could store items at the counter. The photographs alone give us limited evidence about prices, customers or the exact menu.</p>
+<p><strong>National Curriculum and inspection link.</strong> KS2 history asks pupils to use sources to understand how knowledge of the past is constructed and to select relevant historical information. This lesson builds from a model to a team decision and an independent response, giving the teacher evidence of each pupil’s progress towards the lesson end point. <a href="https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study">History programme of study</a> · <a href="https://www.gov.uk/government/publications/school-inspection-toolkit-operating-guide-and-information">Ofsted curriculum and teaching toolkit</a></p>
+<h2>Source credits</h2>
+<ul class="credits"><li>Bakery image · Isaac Harjo, ProWalk Tours · <a href="https://commons.wikimedia.org/wiki/File:Bakery_with_oven_and_millstones_made_of_lava_material_Pompeii_Walk.jpg">Source</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
+<li>Food counter photograph · Carole Raddato · <a href="https://commons.wikimedia.org/wiki/File:Thermopolium_of_Vetutius_Placidus_opening_opens_directly_onto_the_south_side_of_the_Via_dell%27Abbondanza,_Pompeii_(15039941311).jpg">Source</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>. Resized for this deck.</li>
+<li>Street reconstruction adapted from Ad Meskens’s <a href="https://commons.wikimedia.org/wiki/File:Pompeii_Via_dell%27_Abbondanza_01.jpg">Via dell’Abbondanza photograph</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li></ul>
+</section></main><footer><small>© 2026 Love the Journey Studios · Teaching materials. Image credits and licences apply as listed.</small></footer>
+<script>
+const buttons=[...document.querySelectorAll('[data-id]')];
+function openSlide(id){buttons.forEach(b=>b.setAttribute('aria-current',String(b.dataset.id===id)));document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==id)}
+buttons.forEach(b=>b.addEventListener('click',()=>openSlide(b.dataset.id)));openSlide('opening');
+</script></html>
