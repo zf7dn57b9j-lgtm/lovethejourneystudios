@@ -44,7 +44,21 @@ footer{border-top:1px solid var(--line);padding-block:.7rem;font-size:.9rem}
 <article><h2>Say where the evidence comes from</h2><p>Introduce Pliny’s letter as an account from Misenum. Name a bakery find and explain what it suggests about work in Pompeii. End with one question the evidence leaves open.</p></article>
 <article><h2>Make it easy to listen</h2><p>Speak clearly. Slow down when you explain a cause. Pause before the final question and give the next speaker a clear handover.</p></article>
 </div></section>
-<section id="live" hidden><h1>On air</h1><p>Anchor ready? Take a breath, look up and begin.</p>
+<section id="live" hidden><h1>On air</h1>
+<div class="baker-recording" style="display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin:1rem 0">
+<img src="../assets/pompeii/baker-at-door.webp" alt="The imagined baker at his doorway in Pompeii" width="256" height="512" loading="lazy" style="width:clamp(9rem,23vw,16rem);height:auto;border-radius:.5rem">
+<div style="flex:1 1 15rem;min-width:0">
+<h2>Over to you, newsroom</h2><p>Dramatisation · An imagined Pompeii baker</p>
+<audio controls preload="none" aria-label="The baker’s final message" style="width:100%;max-width:32rem"><source src="../assets/pompeii/over-to-you-newsroom.mp3" type="audio/mpeg"></audio>
+<details><summary>Read the script</summary>
+<p>Ah, there you are, reporters. I hear you’re about to go on air.</p>
+<p>You’ve seen my street, looked inside my bakery, and found out what happened when Vesuvius erupted. Now it’s your turn to tell the story.</p>
+<p>Tell your audience what you found and how you know. And if there’s something the evidence can’t tell you, it’s all right to say so.</p>
+<p>Take a breath. Look up. Your audience is ready.</p>
+<p>Over to you, newsroom.</p>
+</details>
+<p><strong>First pupil anchor:</strong> “Good morning. You’re watching Pompeii Newsroom.”</p>
+</div></div>
 <p class="prompt">Listeners, write down one claim and how the team supported it.</p>
 <h2>After each broadcast</h2>
 <p>Ask a studio expert one question about the evidence or the eruption. Then name one delivery choice that helped you follow it, or suggest one line they could make clearer.</p></section>
@@ -62,7 +76,7 @@ footer{border-top:1px solid var(--line);padding-block:.7rem;font-size:.9rem}
 <ol>
 <li><strong>5 min · Set up.</strong> Open the studio brief, hand out the audience sheet and retrieve Lesson 6 scripts.</li>
 <li><strong>7 min · Rehearse.</strong> Use the final checks. Have each group practise its handovers and the line explaining why roofs collapsed.</li>
-<li><strong>22 min · Broadcast.</strong> Present live in class. For a large class, pair groups to perform for one another first, then bring a selection to the front. Give each group a listener. Invite one question for a studio expert and one brief piece of feedback. If a partner class can join, use them as the audience.</li>
+<li><strong>22 min · Broadcast.</strong> Open <em>On air</em> and play the baker’s message once before the first team performs. The first anchor begins as soon as the baker says “Over to you, newsroom.” Present live in class. For a large class, pair groups to perform for one another first, then bring a selection to the front. Give each group a listener. Invite one question for a studio expert and one brief piece of feedback. If a partner class can join, use them as the audience.</li>
 <li><strong>6 min · Improve.</strong> Partners read their feedback and each group tries one improved sentence aloud.</li>
 <li><strong>5 min · Exit check.</strong> Ask each pupil to answer the three exit questions independently.</li>
 </ol>
@@ -75,7 +89,10 @@ footer{border-top:1px solid var(--line);padding-block:.7rem;font-size:.9rem}
 const slides = [...document.querySelectorAll('main > section')];
 const buttons = [...document.querySelectorAll('nav [data-id]')];
 function openSlide(id) {
-    slides.forEach(slide => { slide.hidden = slide.id !== id; });
+    slides.forEach(slide => {
+        slide.hidden = slide.id !== id;
+        if (slide.hidden) slide.querySelectorAll('audio').forEach(audio => audio.pause());
+    });
     buttons.forEach(button => {
         button.setAttribute('aria-current', String(button.dataset.id === id));
     });
