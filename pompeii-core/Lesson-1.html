@@ -34,6 +34,8 @@ footer{border-top:1px solid var(--line);padding-block:.7rem;font-size:.9rem}
 <main>
 <section id="launch"><h1>Newsroom, we have a story</h1>
 <figure><img data-copy="opening" alt="Artist’s reconstruction of a bustling Roman street"><figcaption>Artist’s reconstruction · Via dell’Abbondanza, Pompeii, Italy</figcaption></figure>
+<div class="baker-recording"><p><strong>Meet the baker</strong> · Dramatisation · An imagined Pompeii baker</p><audio controls preload="none" aria-label="Meet the baker" style="width:100%;max-width:32rem"><source src="../assets/pompeii/meet-the-baker.mp3" type="audio/mpeg"></audio><details><summary>Read the script</summary><p>Mind the step! Come in, if you don’t mind a little flour on your shoes. I’m a baker here in Pompeii. I’ve got bread in the oven, wheat waiting to be ground, and someone at the door asking if the next batch is ready. It isn’t. They’ve asked me twice. Before you go, have a look up and down my street. What can you spot that might tell you something about how we live here?</p></details></div>
+
 <p class="prompt">Look closely. What would you ask someone on this street if you had a reporter’s microphone?</p></section>
 <section id="mission" hidden><h1>Your Pompeii assignment</h1><p class="learning-outcome"><strong>Learning outcome.</strong> Explain the difference between an observation and an inference, and what surviving street features suggest about life in Roman Pompeii.</p>
 <p class="prompt">Create a short news special for another class. Take them to Roman Pompeii, then return to the studio to explain what happened and how we know.</p>
@@ -78,6 +80,6 @@ footer{border-top:1px solid var(--line);padding-block:.7rem;font-size:.9rem}
 <p><strong>Quick individual check.</strong> Ask each pupil to identify a different detail and say whether they can see it directly or are making an inference.</p><p class="credits">Reference photograph by Ad Meskens, 2019 · <a href="https://commons.wikimedia.org/wiki/File:Pompeii_Via_dell%27_Abbondanza_01.jpg">Wikimedia Commons source</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. The artist’s reconstruction widens and adapts the view and is supplied under the same licence.</p></section></main><footer><small>© 2026 Love the Journey Studios · Teaching materials. Image credits and licences apply as listed.</small></footer>
 <script>
 const buttons=[...document.querySelectorAll('[data-id]')];
-function openSlide(id){buttons.forEach(b=>b.setAttribute('aria-current',String(b.dataset.id===id)));document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==id)}
+function openSlide(id){buttons.forEach(b=>b.setAttribute('aria-current',String(b.dataset.id===id)));document.querySelectorAll('main>section').forEach(s=>{s.hidden=s.id!==id;if(s.hidden)s.querySelectorAll('audio').forEach(audio=>audio.pause())})}
 buttons.forEach(b=>b.addEventListener('click',()=>openSlide(b.dataset.id)));document.querySelectorAll('[data-copy]').forEach(img=>img.src=document.querySelector('#'+img.dataset.copy+' img').src);openSlide('launch');
 </script></html>
