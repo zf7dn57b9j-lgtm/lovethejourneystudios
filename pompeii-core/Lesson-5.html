@@ -30,8 +30,8 @@ footer{border-top:1px solid var(--line);padding-block:.7rem;font-size:.9rem}
 .studio-emblem{display:inline-block;flex:0 0 2.65rem;width:2.65rem;height:2.65rem;border-radius:50%;background:center / contain no-repeat url("../logo.webp")}.core-back{color:inherit;font-size:.9rem}
 @media(max-width:540px){.masthead .subject{max-width:8rem;text-align:right}.brand{font-size:1rem}}
 .timeline{display:grid;gap:1rem;margin:1rem 0}.timeline article{background:#fffaf0;border:1px solid var(--line);border-left:6px solid var(--red);border-radius:8px;padding:.75rem 1rem}.timeline article p{margin:.2rem 0}.timeline article h2{font-size:1.2em}.timeline b{color:#793126}.outcome{background:#263b36;color:white;border-radius:8px;padding:.65em 1em}.round{display:flex;gap:.5rem;flex-wrap:wrap}.feedback{min-height:3em}.sheet li{margin-block:.75em}</style>
-<link rel="stylesheet" href="../studio-navigation-v4.css"><body><header class="masthead"><div class="brand"><span class="studio-emblem" aria-hidden="true"></span> Love the Journey Studios</div><div class="subject">Year 4 · History and geography</div><a href="Teacher-Overview.html" class="core-back">Core lesson list</a></header><nav class="studio-nav" aria-label="Site navigation"><a href="../index.html">Home</a><a href="../index.html#apps">Apps</a><a href="../classroom-resources.html" aria-current="page">Classroom resources</a><a href="../index.html#about">About us</a></nav><nav aria-label="Slides"><button data-id="start">Newsroom brief</button><button data-id="sources">Source desk</button><button data-id="model">Model broadcast</button><button data-id="cards">Script sheet</button><button data-id="teacher">Teacher notes</button><button onclick="print()">Print script sheet</button></nav>
-<main>
+<link rel="stylesheet" href="../studio-navigation-v4.css"><body><header class="masthead"><div class="brand"><span class="studio-emblem" aria-hidden="true"></span> Love the Journey Studios</div><div class="subject">Year 4 · History and geography</div><a href="Teacher-Overview.html" class="core-back">Core lesson list</a></header><nav class="studio-nav" aria-label="Site navigation"><a href="../index.html">Home</a><a href="../index.html#apps">Apps</a><a href="../classroom-resources.html" aria-current="page">Classroom resources</a><a href="../index.html#about">About us</a></nav><nav aria-label="Slides"><button data-id="start">Newsroom brief</button><button data-id="sources">Source desk</button><button data-id="model">Model broadcast</button><button data-id="cards">Script sheet</button><button data-id="teacher">Teacher notes</button></nav>
+<main><nav class="teacher-access" aria-label="Teacher quick access"><strong>Teacher quick access</strong> <a href="Teacher-Overview.html">All lessons and resources</a> · <a href="#teacher">Teacher notes</a> · <a href="#sources">Source desk</a> · <a href="#model">Model audio and script</a> · <a href="#cards">Broadcast script sheet · print</a></nav>
 <section id="start"><h1>Ready to broadcast?</h1><p class="learning-outcome"><strong>Learning outcome.</strong> Explain how a broadcast is structured for listeners, how a map or diagram can clarify a volcano explanation, and why reporters name their sources and signal uncertainty.</p><p class="prompt">Your newsroom has 90–120 seconds to explain what happened at Pompeii and what the evidence tells us today.</p>
 <div class="timeline"><article><h2>Anchor</h2><p>Introduce Pompeii and the eruption of Vesuvius in AD 79. Tell viewers what the report will explain.</p></article>
 <article><h2>Eruption reporter</h2><p>Use the Lesson 3 map or volcano sketch to explain where Vesuvius is and how magma rises through a vent. Then explain what fell first and how it affected buildings. Then name one thing Pliny reported from across the bay.</p></article>
@@ -54,7 +54,7 @@ footer{border-top:1px solid var(--line);padding-block:.7rem;font-size:.9rem}
 </details>
 <h2>Studio fact-check</h2><p>Which line puts Pliny in the right place?</p>
 <div class="round"><button data-feedback="Pliny was across the bay at Misenum when he felt the shaking.">Pliny watched from inside the bakery.</button><button data-feedback="Yes. His letter describes what he experienced from Misenum.">Pliny felt shaking at Misenum.</button></div><p class="feedback" id="feedback" role="status"></p></section>
-<section id="cards" hidden><h1>Pompeii Newsroom · Broadcast script</h1><p class="pupil-date"><strong>Date</strong> ____________________</p><p class="learning-outcome"><strong>Learning outcome.</strong> Explain how a broadcast is structured for listeners, how a map or diagram can clarify a volcano explanation, and why reporters name their sources and signal uncertainty.</p>
+<section id="cards" hidden><button class="print-button" type="button" onclick="print()">Print script sheet</button><h1>Pompeii Newsroom · Broadcast script</h1><p class="pupil-date"><strong>Date</strong> ____________________</p><p class="learning-outcome"><strong>Learning outcome.</strong> Explain how a broadcast is structured for listeners, how a map or diagram can clarify a volcano explanation, and why reporters name their sources and signal uncertainty.</p>
 <p>Team ____________________________________</p>
 <ol class="sheet"><li><strong>Anchor · Where, when and what?</strong><br>_________________________________________________________________<br>_________________________________________________________________</li>
 <li><strong>Studio expert and eruption reporter · Where is Vesuvius? How can gas drive an eruption? What fell and what did Pliny report?</strong><br>_________________________________________________________________<br>_________________________________________________________________<br>_________________________________________________________________</li>
@@ -71,5 +71,15 @@ footer{border-top:1px solid var(--line);padding-block:.7rem;font-size:.9rem}
 <script>
 const buttons=[...document.querySelectorAll('[data-id]')];
 function openSlide(id){if(id!=='model')document.querySelector('#model audio').pause();buttons.forEach(b=>b.setAttribute('aria-current',String(b.dataset.id===id)));document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==id)}
-buttons.forEach(b=>b.addEventListener('click',()=>openSlide(b.dataset.id)));openSlide('start');document.querySelectorAll('[data-feedback]').forEach(button=>button.addEventListener('click',()=>document.querySelector('#feedback').textContent=button.dataset.feedback));
+buttons.forEach(b=>b.addEventListener('click',()=>openSlide(b.dataset.id)));function openLinkedSlide() {
+  const selected = location.hash.slice(1);
+  openSlide([...document.querySelectorAll('main > section')].some(slide => slide.id === selected) ? selected : 'start');
+}
+window.addEventListener('hashchange', openLinkedSlide);
+document.querySelector('.teacher-access').addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (link && link.hash === location.hash) openLinkedSlide();
+});
+openLinkedSlide();
+document.querySelectorAll('[data-feedback]').forEach(button=>button.addEventListener('click',()=>document.querySelector('#feedback').textContent=button.dataset.feedback));
 </script></html>

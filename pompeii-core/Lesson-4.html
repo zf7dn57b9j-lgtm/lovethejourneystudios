@@ -30,8 +30,8 @@ footer{border-top:1px solid var(--line);padding-block:.7rem;font-size:.9rem}
 .studio-emblem{display:inline-block;flex:0 0 2.65rem;width:2.65rem;height:2.65rem;border-radius:50%;background:center / contain no-repeat url("../logo.webp")}.core-back{color:inherit;font-size:.9rem}
 @media(max-width:540px){.masthead .subject{max-width:8rem;text-align:right}.brand{font-size:1rem}}
 .timeline{display:grid;gap:1rem;margin:1rem 0}.timeline article{background:#fffaf0;border:1px solid var(--line);border-left:6px solid var(--red);border-radius:8px;padding:.75rem 1rem}.timeline article p{margin:.2rem 0}.timeline article h2{font-size:1.2em}.timeline b{color:#793126}.outcome{background:#263b36;color:white;border-radius:8px;padding:.65em 1em}.round{display:flex;gap:.5rem;flex-wrap:wrap}.feedback{min-height:3em}.sheet li{margin-block:.75em}</style>
-<link rel="stylesheet" href="../studio-navigation-v4.css"><body><header class="masthead"><div class="brand"><span class="studio-emblem" aria-hidden="true"></span> Love the Journey Studios</div><div class="subject">Year 4 · History and geography</div><a href="Teacher-Overview.html" class="core-back">Core lesson list</a></header><nav class="studio-nav" aria-label="Site navigation"><a href="../index.html">Home</a><a href="../index.html#apps">Apps</a><a href="../classroom-resources.html" aria-current="page">Classroom resources</a><a href="../index.html#about">About us</a></nav><nav aria-label="Slides"><button data-id="start">Newsroom brief</button><button data-id="evidence">Examine the evidence</button><button data-id="report">Write the report</button><button data-id="cards">Print activity</button><button data-id="teacher">Teacher notes</button><button onclick="print()">Print sheet</button></nav>
-<main>
+<link rel="stylesheet" href="../studio-navigation-v4.css"><body><header class="masthead"><div class="brand"><span class="studio-emblem" aria-hidden="true"></span> Love the Journey Studios</div><div class="subject">Year 4 · History and geography</div><a href="Teacher-Overview.html" class="core-back">Core lesson list</a></header><nav class="studio-nav" aria-label="Site navigation"><a href="../index.html">Home</a><a href="../index.html#apps">Apps</a><a href="../classroom-resources.html" aria-current="page">Classroom resources</a><a href="../index.html#about">About us</a></nav><nav aria-label="Slides"><button data-id="start">Newsroom brief</button><button data-id="evidence">Examine the evidence</button><button data-id="report">Write the report</button><button data-id="cards">Print activity</button><button data-id="teacher">Teacher notes</button></nav>
+<main><nav class="teacher-access" aria-label="Teacher quick access"><strong>Teacher quick access</strong> <a href="Teacher-Overview.html">All lessons and resources</a> · <a href="#teacher">Teacher notes</a> · <a href="#evidence">Bakery and people evidence</a> · <a href="#report">Report writing prompts</a> · <a href="#cards">Evidence sheet · print</a></nav>
 <section id="start"><h1>What can evidence tell us about the people after the eruption?</h1><p class="learning-outcome"><strong>Learning outcome.</strong> Explain what archaeological finds can reveal about work and daily life in Pompeii and why some conclusions remain uncertain.</p>
 <figure><img src="../assets/pompeii/core-52897e3e8a11cf89.webp" alt="An excavated stone street with building remains on either side"><figcaption>Via dell’Abbondanza, Pompeii, Italy · Archaeological photograph by Ad Meskens, 2019</figcaption></figure>
 <p class="prompt">Our newsroom is returning to Pompeii. Compare what the bakery remains tell us about work with what the Archaeological Park tells us about survivors. What can we say about the people who worked here?</p></section>
@@ -57,7 +57,7 @@ footer{border-top:1px solid var(--line);padding-block:.7rem;font-size:.9rem}
 <p>Write or record a three-sentence update about the excavated bakery. Give your audience a detail from the site, explain what it tells you, then say what remains uncertain.</p>
 <div class="timeline"><article><h2>Plan your three sentences</h2><p>Archaeologists found…</p><p>This suggests that… because…</p><p>The evidence leaves one question unanswered…</p></article></div>
 <p class="prompt">Swap reports. Ask your partner to point to the evidence for one claim.</p></section>
-<section id="cards" hidden><h1>Pompeii Newsroom · Evidence sheet</h1><p class="pupil-date"><strong>Date</strong> ____________________</p><p class="learning-outcome"><strong>Learning outcome.</strong> Explain what archaeological finds can reveal about work and daily life in Pompeii and why some conclusions remain uncertain.</p>
+<section id="cards" hidden><button class="print-button" type="button" onclick="print()">Print sheet</button><h1>Pompeii Newsroom · Evidence sheet</h1><p class="pupil-date"><strong>Date</strong> ____________________</p><p class="learning-outcome"><strong>Learning outcome.</strong> Explain what archaeological finds can reveal about work and daily life in Pompeii and why some conclusions remain uncertain.</p>
 <p><strong>Source A.</strong> The official excavation guide describes five stone mills and a large oven at the Bakery of Popidio Prisco. Mills ground wheat into flour. <em>Archaeological Park of Pompeii, A Guide to the Pompeii Excavations, p. 98.</em></p>
 <p><strong>Source B.</strong> Some survivors recovered belongings from their homes. <em>Grete Stefani, Archaeological Park of Pompeii, Pompeii after the Eruption.</em></p>
 <ol class="sheet"><li>Choose one detail from Source A. What does it suggest about daily work?<br>____________________________________________________________</li><li>What can you report about survivors from Source B?<br>____________________________________________________________</li><li>What question about the people who worked at this bakery remains open?<br>____________________________________________________________</li></ol>
@@ -75,5 +75,15 @@ footer{border-top:1px solid var(--line);padding-block:.7rem;font-size:.9rem}
 <script>
 const buttons=[...document.querySelectorAll('[data-id]')];
 function openSlide(id){buttons.forEach(b=>b.setAttribute('aria-current',String(b.dataset.id===id)));document.querySelectorAll('main>section').forEach(s=>{s.hidden=s.id!==id;if(s.hidden)s.querySelectorAll('audio').forEach(audio=>audio.pause())})}
-buttons.forEach(b=>b.addEventListener('click',()=>openSlide(b.dataset.id)));openSlide('start');document.querySelectorAll('[data-feedback]').forEach(button=>button.addEventListener('click',()=>document.querySelector('#feedback').textContent=button.dataset.feedback));
+buttons.forEach(b=>b.addEventListener('click',()=>openSlide(b.dataset.id)));function openLinkedSlide() {
+  const selected = location.hash.slice(1);
+  openSlide([...document.querySelectorAll('main > section')].some(slide => slide.id === selected) ? selected : 'start');
+}
+window.addEventListener('hashchange', openLinkedSlide);
+document.querySelector('.teacher-access').addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (link && link.hash === location.hash) openLinkedSlide();
+});
+openLinkedSlide();
+document.querySelectorAll('[data-feedback]').forEach(button=>button.addEventListener('click',()=>document.querySelector('#feedback').textContent=button.dataset.feedback));
 </script></html>

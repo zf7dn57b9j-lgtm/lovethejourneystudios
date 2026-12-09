@@ -31,9 +31,9 @@ footer{border-top:1px solid var(--line);padding-block:.7rem;font-size:.9rem}
 @media(max-width:540px){.masthead .subject{max-width:8rem;text-align:right}.brand{font-size:1rem}}
 .timeline{display:grid;gap:1rem;margin:1rem 0}.timeline article{background:#fffaf0;border:1px solid var(--line);border-left:6px solid var(--red);border-radius:8px;padding:.75rem 1rem}.timeline article p{margin:.2rem 0}.timeline article h2{font-size:1.2em}.timeline b{color:#793126}.outcome{background:#263b36;color:white;border-radius:8px;padding:.65em 1em}.round{display:flex;gap:.5rem;flex-wrap:wrap}.feedback{min-height:3em}.sheet li{margin-block:.75em}</style>
 <link rel="stylesheet" href="../studio-navigation-v4.css"><body><header class="masthead"><div class="brand"><span class="studio-emblem" aria-hidden="true"></span> Love the Journey Studios</div><div class="subject">Year 4 · History and geography</div><a href="Teacher-Overview.html" class="core-back">Core lesson list</a></header><nav class="studio-nav" aria-label="Site navigation"><a href="../index.html">Home</a><a href="../index.html#apps">Apps</a><a href="../classroom-resources.html" aria-current="page">Classroom resources</a><a href="../index.html#about">About us</a></nav><nav aria-label="Slides">
-<button data-id="start">Studio brief</button><button data-id="checks">Final checks</button><button data-id="live">On air</button><button data-id="cards">Audience sheet</button><button data-id="teacher">Teacher notes</button><button onclick="print()">Print audience sheet</button>
+<button data-id="start">Studio brief</button><button data-id="checks">Final checks</button><button data-id="live">On air</button><button data-id="cards">Audience sheet</button><button data-id="teacher">Teacher notes</button>
 </nav>
-<main>
+<main><nav class="teacher-access" aria-label="Teacher quick access"><strong>Teacher quick access</strong> <a href="Teacher-Overview.html">All lessons and resources</a> · <a href="#teacher">Teacher notes</a> · <a href="#checks">Final checks</a> · <a href="#live">Baker’s handover and audience routine</a> · <a href="#cards">Audience sheet · print</a></nav>
 <section id="start"><h1>Pompeii Newsroom · The final broadcast</h1><p class="learning-outcome"><strong>Learning outcome.</strong> Explain where and why volcanoes erupt, how Vesuvius affected Pompeii, and what archaeological evidence suggests about Roman life. Adapt pace and emphasis to help listeners follow these explanations.</p>
 <p class="prompt">Your audience wants to know what happened at Pompeii and how we know. You have 90–120 seconds to tell them.</p>
 <p>Bring your script from Lesson 6. Decide who introduces the story, who explains the eruption and who reports on the archaeological evidence.</p>
@@ -62,7 +62,7 @@ footer{border-top:1px solid var(--line);padding-block:.7rem;font-size:.9rem}
 <p class="prompt">Listeners, write down one claim and how the team supported it.</p>
 <h2>After each broadcast</h2>
 <p>Ask a studio expert one question about the evidence or the eruption. Then name one delivery choice that helped you follow it, or suggest one line they could make clearer.</p></section>
-<section id="cards" hidden><h1>Pompeii Newsroom · Audience sheet</h1><p class="pupil-date"><strong>Date</strong> ____________________</p><p class="learning-outcome"><strong>Learning outcome.</strong> Explain where and why volcanoes erupt, how Vesuvius affected Pompeii, and what archaeological evidence suggests about Roman life. Adapt pace and emphasis to help listeners follow these explanations.</p>
+<section id="cards" hidden><button class="print-button" type="button" onclick="print()">Print audience sheet</button><h1>Pompeii Newsroom · Audience sheet</h1><p class="pupil-date"><strong>Date</strong> ____________________</p><p class="learning-outcome"><strong>Learning outcome.</strong> Explain where and why volcanoes erupt, how Vesuvius affected Pompeii, and what archaeological evidence suggests about Roman life. Adapt pace and emphasis to help listeners follow these explanations.</p>
 <p>Listener ____________________________ &nbsp; Reporting team ____________________________</p>
 <ol class="sheet">
 <li>One claim the reporters made<br>_________________________________________________________________</li>
@@ -100,5 +100,15 @@ function openSlide(id) {
 buttons.forEach(button => {
     button.addEventListener('click', () => openSlide(button.dataset.id));
 });
-openSlide('start');
+function openLinkedSlide() {
+  const selected = location.hash.slice(1);
+  openSlide([...document.querySelectorAll('main > section')].some(slide => slide.id === selected) ? selected : 'start');
+}
+window.addEventListener('hashchange', openLinkedSlide);
+document.querySelector('.teacher-access').addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (link && link.hash === location.hash) openLinkedSlide();
+});
+openLinkedSlide();
+
 </script></html>
