@@ -29,6 +29,29 @@ const ltjTaskBoards = {"pompeii-core/Lesson-1.html": ["Street evidence investiga
 const ltjTaskBoardScript = "function installTaskBoard(data){const style=document.createElement('style');style.textContent=\"@media screen{.ltj-board-open{position:fixed;right:12px;bottom:12px;z-index:1000;background:#10294d;color:white;border:2px solid #ffda78;border-radius:10px;padding:12px 18px;font:bold 16px system-ui;cursor:pointer}.ltj-board{position:fixed;inset:0;z-index:10000;background:#fcf6e9;color:#242c2a;overflow:auto;box-sizing:border-box;padding:clamp(12px,2vw,32px);font:clamp(19px,2vw,30px)/1.28 system-ui;display:flex;flex-direction:column;gap:clamp(8px,1.5vh,20px)}.ltj-board[hidden]{display:none}.ltj-board *{box-sizing:border-box}.ltj-board header{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#10294d;color:white;padding:10px 16px;border-radius:10px;font:bold 16px system-ui}.ltj-board h1{font:bold clamp(30px,3.5vw,52px)/1.1 Georgia,serif;color:#793126;margin:0}.ltj-board h2{font:bold clamp(22px,2.3vw,34px)/1.15 Georgia,serif;color:#793126;margin:0 0 10px}.ltj-board-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;align-items:start}.ltj-board-panel{background:#fffaf0;border:1px solid #dbc7ab;border-radius:12px;padding:clamp(12px,1.5vw,24px)}.ltj-board ol,.ltj-board ul{margin:0;padding-left:1.4em}.ltj-board li+li{margin-top:.45em}.ltj-board button{background:#ffda78;color:#10294d;border:0;border-radius:8px;padding:10px 16px;min-height:44px;font:bold 16px system-ui;cursor:pointer}.ltj-board footer{font:14px system-ui;color:#594c40;margin-top:auto}.ltj-board-active{overflow:hidden!important}@media(max-width:750px){.ltj-board-grid{grid-template-columns:1fr}}@media(min-width:751px) and (max-height:650px){.ltj-board{font-size:clamp(18px,1.7vw,23px);gap:8px;padding:12px}.ltj-board-panel{padding:12px}.ltj-board h1{font-size:32px}.ltj-board h2{font-size:24px}}}@media print{.ltj-board,.ltj-board-open{display:none!important}}\";document.head.append(style);const button=document.createElement('button');button.type='button';button.className='ltj-board-open';button.textContent='Task board';document.body.append(button);const board=document.createElement('div');board.className='ltj-board';board.hidden=true;board.setAttribute('role','dialog');board.setAttribute('aria-modal','true');board.setAttribute('aria-label',data[0]);board.innerHTML='\u003cheader>\u003cspan>LOVE THE JOURNEY STUDIOS \u00b7 TASK BOARD\u003c/span>\u003cbutton type=\"button\">Back to lesson\u003c/button>\u003c/header>\u003ch1>\u003c/h1>\u003cdiv class=\"ltj-board-grid\">\u003cdiv class=\"ltj-board-panel\">\u003ch2>Your task\u003c/h2>\u003col>\u003c/ol>\u003c/div>\u003cdiv class=\"ltj-board-panel\">\u003ch2>Success criteria\u003c/h2>\u003cul>\u003c/ul>\u003c/div>\u003c/div>\u003cfooter>\u00a9 Love the Journey Studios\u003c/footer>';board.querySelector('h1').textContent=data[0];for(const [selector,items] of [['ol',data[1]],['ul',data[2]]])for(const item of items){const li=document.createElement('li');li.textContent=item;board.querySelector(selector).append(li)}document.body.append(board);const close=board.querySelector('button');const others=[...document.body.children].filter(x=>x!==board&&x.tagName!=='SCRIPT'&&x.tagName!=='STYLE');function show(){board.hidden=false;document.documentElement.classList.add('ltj-board-active');others.forEach(x=>x.inert=true);close.focus()}function hide(){board.hidden=true;document.documentElement.classList.remove('ltj-board-active');others.forEach(x=>x.inert=false);button.focus()}button.addEventListener('click',show);close.addEventListener('click',hide);document.addEventListener('keydown',e=>{if(!board.hidden&&e.key==='Escape')hide()});window.addEventListener('hashchange',()=>{if(!board.hidden)hide()});}";
 const frame = document.querySelector('iframe');
 const urls = new Map();
+const coreLessons = ['Lesson-1', 'Lesson-2', 'Geography', 'Lesson-3', 'Lesson-4', 'Lesson-5', 'Lesson-6'];
+
+function addNextCoreLesson(source, page) {
+  const deckIndex = coreLessons.findIndex(lesson => page === 'pompeii-core/' + lesson + '.html');
+  const numberedScreen = page.match(/^(?:pompeii-core\/Teacher-|task-boards\/Board-)([1-7])\.html$/);
+  const index = deckIndex >= 0 ? deckIndex : Number(numberedScreen?.[1] || 0) - 1;
+  if (index < 0 || index >= coreLessons.length - 1) return source;
+
+  const route = 'pompeii-core/' + coreLessons[index + 1] + '.html';
+  const link = '<a class="button next-core-lesson" data-preview-route="' + route +
+    '" href="#' + route + '">Next lesson →</a>';
+  const footer = /(<nav[^>]*class="lesson-footer"[^>]*>)([\s\S]*?)(<\/nav>)/g;
+  if (footer.test(source)) {
+    return source.replace(footer, (nav, start, links, end) =>
+      /Next lesson\s*→/.test(links) ? nav : start + links + link + end);
+  }
+  const style = '<style>.core-lesson-step{margin:1rem auto;padding:0 1rem;max-width:75rem}' +
+    '.core-lesson-step a{display:inline-block;padding:.65rem 1rem;background:#ffda78;color:#10254a;' +
+    'border-radius:.5rem;font-weight:700}@media print{.core-lesson-step{display:none}}</style>';
+  return source.replace('</head>', style + '</head>')
+    .replace('</body>', '<nav class="core-lesson-step" aria-label="Bottom lesson navigation">' + link + '</nav></body>');
+}
+
 function showPage() {
   const rawRoute = location.hash.slice(1) || 'pompeii-core/Teacher-Overview.html';
   const route = ({"pompeii-core/Lesson-1.html#teacher": "pompeii-core/Teacher-1.html", "pompeii-core/Lesson-2.html#teacher": "pompeii-core/Teacher-2.html", "pompeii-core/Geography.html#geography-teacher": "pompeii-core/Teacher-3.html", "pompeii-core/Lesson-3.html#teacher": "pompeii-core/Teacher-4.html", "pompeii-core/Lesson-4.html#teacher": "pompeii-core/Teacher-5.html", "pompeii-core/Lesson-5.html#teacher": "pompeii-core/Teacher-6.html", "pompeii-core/Lesson-6.html#teacher": "pompeii-core/Teacher-7.html"})[rawRoute] || rawRoute;
@@ -38,6 +61,7 @@ function showPage() {
   if (!urls.has(key)) {
     let source = pages[page].replace("LTJ_CLASSROOM_STANDARD_V10", ltjClassroomStandard).replace(/POMPEII-ASSET:([^"]+)/g, (_, asset) => assets[asset]);
 
+    source = addNextCoreLesson(source, page);
     if (page === 'pompeii-newsroom.html') {
       // The packaged landing page uses a direct header image, outside the .brand wrapper.
       const headerStyles = `<style>
