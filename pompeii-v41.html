@@ -1,7 +1,18 @@
 <!doctype html>
 <html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pompeii Newsroom | Love the Journey Studios</title>
-<style>html,body{margin:0;width:100%;height:100%;background:#fcf6e9}iframe{display:block;border:0;width:100%;height:100%}</style>
+<style>
+html,body{margin:0;width:100%;height:100%;background:#fcf6e9}
+body{display:grid;grid-template-rows:auto minmax(0,1fr)}
+.studio-home{padding:0 max(1rem,3vw);background:#0d2445;border-bottom:1px solid #365277;font:700 15px/1.3 system-ui,sans-serif}
+.studio-home a{display:inline-flex;align-items:center;min-height:44px;color:#ffda78;text-underline-offset:.2em}
+.studio-home a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+iframe{display:block;border:0;width:100%;height:100%}
+@media print{.studio-home{display:none}body{display:block}}
+</style>
+<nav class="studio-home" aria-label="Studio navigation">
+  <a href="/">← Love the Journey Home</a>
+</nav>
 <iframe title="Pompeii Newsroom"></iframe>
 <script>window.pompeiiV41Assets = Object.create(null); window.pompeiiV41Pages = Object.create(null);</script>
 <script src="pompeii-v41-assets-1.js"></script>
@@ -27,6 +38,15 @@ function showPage() {
   if (!urls.has(key)) {
     let source = pages[page].replace("LTJ_CLASSROOM_STANDARD_V10", ltjClassroomStandard).replace(/POMPEII-ASSET:([^"]+)/g, (_, asset) => assets[asset]);
 
+    if (page === 'pompeii-newsroom.html') {
+      // The packaged landing page uses a direct header image, outside the .brand wrapper.
+      const headerStyles = `<style>
+        body.with-studio-nav{display:block}
+        .with-studio-nav > header{justify-content:flex-start;font-weight:700}
+        .with-studio-nav > header > img{display:block;width:clamp(42px,6vw,58px);aspect-ratio:1;object-fit:contain;border-radius:50%;flex:none}
+      </style>`;
+      source = source.replace('</head>', headerStyles + '</head>');
+    }
     if (section) {
       const hash = JSON.stringify('#' + section).replace(/</g, '\u003c');
       const initial = '<script>location.hash = ' + hash + ';</' + 'script>';
