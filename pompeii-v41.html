@@ -52,6 +52,20 @@ function addNextCoreLesson(source, page) {
     .replace('</body>', '<nav class="core-lesson-step" aria-label="Bottom lesson navigation">' + link + '</nav></body>');
 }
 
+function addNextOptionalLesson(source, page) {
+  const screen = page.match(/^(pompeii-(?:history|geography)\/[HG])([12])-\d+\.html$/);
+  if (!screen) return source;
+
+  const route = screen[1] + (Number(screen[2]) + 1) + '-1.html';
+  if (!Object.hasOwn(pages, route)) return source;
+
+  const footerEnd = source.lastIndexOf('</nav>');
+  if (footerEnd < 0) return source;
+  const link = '<a class="button" data-preview-route="' + route +
+    '" href="#' + route + '">Next lesson →</a>';
+  return source.slice(0, footerEnd) + link + source.slice(footerEnd);
+}
+
 function showPage() {
   const rawRoute = location.hash.slice(1) || 'pompeii-core/Teacher-Overview.html';
   const route = ({"pompeii-core/Lesson-1.html#teacher": "pompeii-core/Teacher-1.html", "pompeii-core/Lesson-2.html#teacher": "pompeii-core/Teacher-2.html", "pompeii-core/Geography.html#geography-teacher": "pompeii-core/Teacher-3.html", "pompeii-core/Lesson-3.html#teacher": "pompeii-core/Teacher-4.html", "pompeii-core/Lesson-4.html#teacher": "pompeii-core/Teacher-5.html", "pompeii-core/Lesson-5.html#teacher": "pompeii-core/Teacher-6.html", "pompeii-core/Lesson-6.html#teacher": "pompeii-core/Teacher-7.html"})[rawRoute] || rawRoute;
@@ -61,7 +75,7 @@ function showPage() {
   if (!urls.has(key)) {
     let source = pages[page].replace("LTJ_CLASSROOM_STANDARD_V10", ltjClassroomStandard).replace(/POMPEII-ASSET:([^"]+)/g, (_, asset) => assets[asset]);
 
-    source = addNextCoreLesson(source, page);
+    source = addNextOptionalLesson(addNextCoreLesson(source, page), page);
     if (page === 'pompeii-newsroom.html') {
       // The packaged landing page uses a direct header image, outside the .brand wrapper.
       const headerStyles = `<style>
